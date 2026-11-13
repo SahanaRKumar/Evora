@@ -29,12 +29,13 @@ module.exports.signIn=async(req,res)=>{
         let {email,username,password}=req.body;
         let newUser=new User({email,username});
         let registeredUser=await User.register(newUser,password);
+        let redirectUrl=res.locals.redirectUrl||"/events";
         req.login(registeredUser,(err)=>{
             if(err){
                 return next(err);
             }
-            req.flash("success","registration successfull and loggedin");
-            res.redirect("/events");
+            req.flash("success","Signup successfull and loggedin");
+            res.redirect("redirectUrl");
         });        
     }catch(e){
         req.flash("error",e.message);
