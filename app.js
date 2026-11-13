@@ -76,10 +76,13 @@ app.use((req,res,next)=>{
 })
 
 
-//Routes
-// app.get("/",(req,res)=>{
-//     res.send("Hi, I am root.");
-// })
+// Routes
+app.get("/",(req,res)=>{
+    res.render("home.ejs",{
+        showBack:true,
+        showCreate:true
+    });
+});
 
 
 //API calls (router)
