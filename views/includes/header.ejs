@@ -1,0 +1,46 @@
+<header class="evora-navbar">
+    <div class="navbar-inner">
+        <div class="navbar-brand-group">
+            <a href="/events" class="navbar-logo">
+                <img src="/images/evora-logo.png" alt="EVORA">
+            </a>
+
+            <nav class="navbar-links navbar-event-links">
+                <% if (showBack) { %>
+                    <a href="/events" class="back-link">
+                        All Events
+                    </a>
+                <% } %>
+
+                <% if (showCreate) { %>
+                    <a href="/events/new" class="back-link">
+                        Host Your Event!
+                    </a>
+                <% } %>
+            </nav>
+        </div>
+
+        <nav class="navbar-links navbar-auth-links">
+            <% if (!currUser) { %>
+                <a href="/user/signup" class="navbar-create">
+                    Sign-up
+                </a>
+                <a href="/user/login" class="navbar-create">
+                    Login
+                </a>
+            <% } %>
+            <% if (currUser) { %>
+                <details class="account-menu">
+                    <summary class="account-menu-trigger">
+                        <span><%= currUser.username %></span>
+                        <i class="fa-solid fa-user account-menu-icon" aria-hidden="true"></i>
+                    </summary>
+                    <div class="account-menu-dropdown">
+                        <a href="/user">Dashboard</a>
+                        <a href="/user/logout">Logout</a>
+                    </div>
+                </details>
+            <% } %>
+        </nav>
+    </div>
+</header>

@@ -1,0 +1,550 @@
+
+/* ==============================
+   GLOBAL STYLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    background: #FAFAFF;
+    color: #29144D;
+}
+
+
+/* ==============================
+   MAIN CONTAINER
+================================= */
+
+.main-container {
+    max-width: 1250px;
+    margin: 45px auto;
+    padding: 0 25px;
+}
+
+
+/* ==============================
+   HERO SECTION
+================================= */
+
+.event-hero {
+    display: block;
+
+    background: linear-gradient(
+        120deg,
+        #FFFFFF 40%,
+        #F1EAFE 100%
+    );
+
+    border: 1px solid #E9DDFB;
+    border-radius: 22px;
+
+    box-shadow: 0 5px 25px rgba(41, 20, 77, 0.06);
+
+    overflow: hidden;
+}
+
+
+/* ==============================
+   EVENT OWNER ACTIONS
+================================= */
+
+.edit-event-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 18px 35px;
+
+    background: rgba(241, 234, 254, 0.55);
+    border-bottom: 1px solid #E9DDFB;
+}
+
+.owner-label {
+    color: #8A72AB;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.owner-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.owner-actions form {
+    margin: 0;
+}
+
+
+/* Participant List */
+
+.participants-link {
+    display: inline-block;
+
+    color: #7045B9;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    padding: 11px 15px;
+    border-radius: 8px;
+
+    transition: 0.25s;
+}
+
+.participants-link:hover {
+    background: #F1EAFE;
+    color: #29144D;
+}
+
+
+/* Edit Event */
+
+.edit-btn {
+    display: inline-block;
+
+    background: #7045B9;
+    color: white;
+    text-decoration: none;
+
+    padding: 12px 24px;
+    border-radius: 9px;
+
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.edit-btn:hover {
+    background: #593398;
+    color: white;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(112, 69, 185, 0.2);
+}
+
+
+/* Delete Event */
+
+.delete-btn {
+    background: #FCEBED;
+    color: #C43F55;
+
+    border: 1px solid #F5D2D8;
+    padding: 12px 24px;
+    border-radius: 9px;
+
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.delete-btn:hover {
+    background: #D94F65;
+    color: white;
+    border-color: #D94F65;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(217, 79, 101, 0.2);
+}
+
+
+/* ==============================
+   HERO CONTENT LAYOUT
+================================= */
+
+.event-hero-content {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 35px;
+
+    padding: 40px;
+}
+
+
+/* ==============================
+   HERO CONTENT
+================================= */
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.event-mode {
+    display: inline-block;
+
+    background: #F1EAFE;
+    color: #7045B9;
+
+    padding: 7px 15px;
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    margin-bottom: 22px;
+}
+
+.event-mode i {
+    margin-right: 5px;
+}
+
+.hero-content h1 {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.25;
+
+    color: #29144D;
+    margin-bottom: 28px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   BASIC EVENT INFO
+================================= */
+
+.event-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+
+    margin-bottom: 30px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    font-size: 13px;
+    color: #49336D;
+    font-weight: 500;
+}
+
+.info-item i {
+    color: #7045B9;
+    font-size: 15px;
+}
+
+
+/* ==============================
+   PARTICIPATE BUTTON
+================================= */
+
+.participate-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+
+    background: #7045B9;
+    color: white;
+
+    text-decoration: none;
+    padding: 13px 28px;
+
+    border: none;
+    border-radius: 9px;
+
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.participate-btn:hover {
+    background: #29144D;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(112, 69, 185, 0.2);
+}
+
+
+/* ==============================
+   HERO IMAGE
+================================= */
+
+.hero-image {
+    width: 100%;
+    height: 330px;
+
+    border-radius: 15px;
+    overflow: hidden;
+
+    background: #F1EAFE;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+
+    transition: 0.3s;
+}
+
+.hero-image img:hover {
+    transform: scale(1.03);
+}
+
+
+/* ==============================
+   EVENT OWNER NAME
+================================= */
+
+.event-hero > i {
+    display: block;
+    padding: 0 40px 25px;
+
+    color: #8A8294;
+    font-size: 13px;
+}
+
+
+/* ==============================
+   ABOUT AND EVENT DETAILS
+================================= */
+
+.details-section {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 25px;
+
+    margin-top: 30px;
+    align-items: start;
+}
+
+
+/* Cards */
+
+.about-card,
+.event-details-card {
+    background: white;
+
+    border: 1px solid #E9DDFB;
+    border-radius: 17px;
+
+    padding: 30px;
+
+    box-shadow: 0 4px 18px rgba(41, 20, 77, 0.04);
+}
+
+.about-card h2,
+.event-details-card h2 {
+    font-size: 19px;
+    font-weight: 600;
+
+    color: #29144D;
+    margin-bottom: 25px;
+}
+
+.about-card h2 i,
+.event-details-card h2 i {
+    color: #7045B9;
+    margin-right: 9px;
+}
+
+.about-card p {
+    font-size: 14px;
+    line-height: 1.9;
+
+    color: #625875;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   EVENT DETAIL ROWS
+================================= */
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 14px 0;
+    border-bottom: 1px solid #F1EAFE;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-icon {
+    min-width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #F1EAFE;
+    color: #7045B9;
+
+    border-radius: 11px;
+}
+
+.detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.detail-content span {
+    font-size: 12px;
+    color: #9186A3;
+}
+
+.detail-content strong {
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #38265B;
+    overflow-wrap: anywhere;
+}
+
+.map-link {
+    text-decoration: none;
+    color: #7045B9;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    margin-top: 4px;
+}
+
+.map-link:hover {
+    color: #29144D;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 850px) {
+
+    .event-hero-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        height: 280px;
+    }
+
+    .details-section {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .navbar {
+        padding: 0 5%;
+        height: 70px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .back-link {
+        font-size: 12px;
+    }
+
+    .main-container {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    /* Owner toolbar */
+
+    .edit-event-row {
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .owner-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .participants-link {
+        padding: 10px;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+
+    /* Hero */
+
+    .event-hero-content {
+        padding: 25px 20px;
+        gap: 25px;
+    }
+
+    .hero-content h1 {
+        font-size: 29px;
+    }
+
+    .event-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    .hero-image {
+        height: 220px;
+    }
+
+    .event-hero > i {
+        padding: 0 20px 20px;
+    }
+
+    /* Details */
+
+    .about-card,
+    .event-details-card {
+        padding: 23px 18px;
+    }
+
+}

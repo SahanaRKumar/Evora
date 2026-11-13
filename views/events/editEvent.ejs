@@ -1,0 +1,182 @@
+<%layout("layouts/commonForAll")%>
+
+<head>
+    <link rel="stylesheet" href="/css/editEvent.css">
+</head>
+<body>
+
+
+    <!-- Main Content -->
+
+    <div class="main-container">
+
+        <div class="page-heading">
+            <span class="tag">EVENT MANAGEMENT</span>
+
+            <h1>Edit Your Event</h1>
+
+            <p>Update your event details and keep participants informed.</p>
+        </div>
+
+
+        <!-- Edit Form -->
+
+        <div class="form-card">
+
+            <form action="/events/<%= event._id %>?_method=PUT" method="POST">
+
+                <h3 class="form-section-title">Basic Information</h3>
+
+                <!-- Event Title -->
+
+                <div class="form-group">
+                    <label for="title">Event Title <span class="required">*</span></label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        maxlength="50"
+                        value="<%= event.title %>"
+                        placeholder="Give your event a name"
+                        required
+                    >
+                </div>
+
+
+                <!-- Description -->
+
+                <div class="form-group">
+                    <label for="description">Event Description</label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        maxlength="1000"
+                        placeholder="Tell people what your event is about..."
+                    ><%= event.description || "" %></textarea>
+                </div>
+
+
+                <hr class="form-divider">
+
+
+                <h3 class="form-section-title">Event Details</h3>
+
+
+                <!-- Team Size and Mode -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="teamSize">Team Size <span class="required">*</span></label>
+
+                        <input
+                            type="text"
+                            id="teamSize"
+                            name="teamSize"
+                            min="1"
+                            value="<%= event.teamSize %>"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="mode">Event Mode <span class="required">*</span></label>
+
+                        <select id="mode" name="mode" required>
+
+                            <option value="Online"
+                                <%= event.mode === "Online" ? "selected" : "" %>>
+                                Online
+                            </option>
+
+                            <option value="Offline"
+                                <%= event.mode === "Offline" ? "selected" : "" %>>
+                                Offline
+                            </option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <!-- Location -->
+
+                <div class="form-group">
+                    <label for="location">Location <span class="required">*</span></label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        maxlength="100"
+                        value="<%= event.location %>"
+                        placeholder="Enter event location or online platform"
+                        required
+                    >
+                </div>
+
+
+                <!-- Date -->
+
+                <div class="form-group">
+                    <label for="date">Event Date <span class="required">*</span></label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        value="<%= event.date ? new Date(event.date).toISOString().split('T')[0] : '' %>"
+                        required
+                    >
+                </div>
+
+
+                <hr class="form-divider">
+
+
+                <h3 class="form-section-title">Event Appearance</h3>
+
+
+                <!-- Banner Image -->
+
+                <div class="form-group">
+                    <label for="bannerImage">Banner Image URL</label>
+
+                    <input
+                        type="text"
+                        id="bannerImage"
+                        name="bannerImage"
+                        value="<%= event.bannerImage || '' %>"
+                        placeholder="Paste an image URL here"
+                    >
+
+                    <small>Update the banner by entering a new image URL.</small>
+                </div>
+
+
+                <!-- Buttons -->
+
+                <div class="form-actions">
+
+                    <a href="/events" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="create-btn">
+                        Make Changes &nbsp; &rarr;
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

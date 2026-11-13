@@ -1,0 +1,170 @@
+<% layout("layouts/commonForAll") %>
+<head>
+    <title>My Dashboard | EVORA</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+    <main class="dashboard-page">
+        <header class="dashboard-heading">
+            <div>
+                <p class="dashboard-eyebrow">YOUR ACCOUNT</p>
+                <h1>My Dashboard</h1>
+            </div>
+            <p>Manage your events and registrations.</p>
+        </header>
+
+        <div class="dashboard-layout">
+            <aside class="profile-card">
+                <div class="profile-avatar" aria-hidden="true">
+                    <%= (currUser.username || "U").charAt(0).toUpperCase() %>
+                </div>
+                <p class="profile-label">ACCOUNT DETAILS</p>
+                <h2><%= currUser.username %></h2>
+                <p class="profile-email"><%= currUser.email %></p>
+
+                <div class="profile-stats">
+                    <div>
+                        <strong><%= hostedEvents.length %></strong>
+                        <span>Hosted</span>
+                    </div>
+                    <div>
+                        <strong><%= participatingEvents.length %></strong>
+                        <span>Participating</span>
+                    </div>
+                </div>
+
+                <a class="profile-create-link" href="/events/new">+ Host an event</a>
+            </aside>
+
+            <section class="dashboard-events" aria-labelledby="dashboard-events-title">
+                <div class="dashboard-events-heading">
+                    <div>
+                        <h2 id="dashboard-events-title">My Events</h2>
+                        <p>Your hosted events and registrations in one place.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-tabs">
+                    <input
+                        class="dashboard-tab-input"
+                        type="radio"
+                        name="dashboard-events"
+                        id="hosted-events-tab"
+                        checked
+                    >
+                    <label class="dashboard-tab-label" for="hosted-events-tab">
+                        Hosted <span><%= hostedEvents.length %></span>
+                    </label>
+
+                    <input
+                        class="dashboard-tab-input"
+                        type="radio"
+                        name="dashboard-events"
+                        id="participating-events-tab"
+                    >
+                    <label class="dashboard-tab-label" for="participating-events-tab">
+                        Participating <span><%= participatingEvents.length %></span>
+                    </label>
+
+                    <div class="dashboard-tab-panels">
+                        <section class="dashboard-tab-panel hosted-panel" aria-label="Hosted events">
+                            <% if (hostedEvents.length) { %>
+                                <% hostedEvents.forEach(event => { %>
+                                    <article class="dashboard-event-card hosted-event-card">
+                                        <a class="dashboard-event-main" href="/events/<%= event._id %>">
+                                            <% if (event.bannerImage) { %>
+                                                <img
+                                                    class="dashboard-event-image"
+                                                    src="<%= event.bannerImage %>"
+                                                    alt="<%= event.title %>"
+                                                    loading="lazy"
+                                                >
+                                            <% } else { %>
+                                                <div class="dashboard-event-image-placeholder">EVORA</div>
+                                            <% } %>
+                                            <div class="dashboard-event-content">
+                                                <div class="dashboard-event-title-row">
+                                                    <h3><%= event.title %></h3>
+                                                    <span class="dashboard-event-mode"><%= event.mode %></span>
+                                                </div>
+                                                <p>
+                                                    <%= event.date ? new Date(event.date).toLocaleDateString("en-IN", {
+                                                        day: "numeric",
+                                                        month: "short",
+                                                        year: "numeric"
+                                                    }) : "Date to be announced" %>
+                                                    <span aria-hidden="true">·</span>
+                                                    <%= event.location %>
+                                                </p>
+                                            </div>
+                                        </a>
+                                        <div class="dashboard-event-actions">
+                                            <a class="dashboard-action-link" href="/events/<%= event._id %>/registrations">
+                                                Participant List
+                                            </a>
+                                            <a class="dashboard-action-link" href="/events/<%= event._id %>/edit">
+                                                Edit
+                                            </a>
+                                            <form action="/events/<%= event._id %>?_method=DELETE" method="POST">
+                                                <button class="dashboard-action-link dashboard-action-delete" type="submit">
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </article>
+                                <% }) %>
+                            <% } else { %>
+                                <div class="dashboard-empty">
+                                    <h3>No hosted events yet</h3>
+                                    <p>Create a listing to start hosting an event.</p>
+                                    <a href="/events/new">Create a listing</a>
+                                </div>
+                            <% } %>
+                        </section>
+
+                        <section class="dashboard-tab-panel participating-panel" aria-label="Participating events">
+                            <% if (participatingEvents.length) { %>
+                                <% participatingEvents.forEach(event => { %>
+                                    <a class="dashboard-event-card" href="/events/<%= event._id %>">
+                                        <% if (event.bannerImage) { %>
+                                            <img
+                                                class="dashboard-event-image"
+                                                src="<%= event.bannerImage %>"
+                                                alt="<%= event.title %>"
+                                                loading="lazy"
+                                            >
+                                        <% } else { %>
+                                            <div class="dashboard-event-image-placeholder">EVORA</div>
+                                        <% } %>
+                                        <div class="dashboard-event-content">
+                                            <div class="dashboard-event-title-row">
+                                                <h3><%= event.title %></h3>
+                                                <span class="dashboard-event-mode"><%= event.mode %></span>
+                                            </div>
+                                            <p>
+                                                <%= event.date ? new Date(event.date).toLocaleDateString("en-IN", {
+                                                    day: "numeric",
+                                                    month: "short",
+                                                    year: "numeric"
+                                                }) : "Date to be announced" %>
+                                                <span aria-hidden="true">·</span>
+                                                <%= event.location %>
+                                            </p>
+                                        </div>
+                                    </a>
+                                <% }) %>
+                            <% } else { %>
+                                <div class="dashboard-empty">
+                                    <h3>No registrations yet</h3>
+                                    <p>Find an event you'd like to take part in.</p>
+                                    <a href="/events">Browse all events</a>
+                                </div>
+                            <% } %>
+                        </section>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>

@@ -1,0 +1,142 @@
+<%layout("layouts/commonForAll")%>
+
+
+<link rel="stylesheet" href="/css/signupForm.css">
+
+<div class="signup-page">
+
+    <div class="signup-card">
+
+        <div class="signup-heading">
+            <div class="signup-icon">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+
+            <h2>Create Your Account</h2>
+            <p>Join EVORA and discover exciting events.</p>
+        </div>
+
+        <form action="/user/signup" method="POST"
+              class="needs-validation" novalidate>
+
+            <!-- Email -->
+            <div class="signup-input-group">
+                <label for="email">Email Address</label>
+
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="invalid-feedback">
+                    Please enter a valid email address.
+                </div>
+            </div>
+
+            <!-- Username -->
+            <div class="signup-input-group">
+                <label for="username">Username</label>
+
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-user"></i>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Choose a username"
+                        required
+                    >
+                </div>
+
+                <div class="invalid-feedback">
+                    Please enter a username.
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="signup-input-group">
+                <label for="password">Password</label>
+
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required
+                    >
+                </div>
+
+                <div class="invalid-feedback">
+                    Please enter a password.
+                </div>
+            </div>
+
+            <button type="submit" class="signup-btn">
+                Create Account
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <div class="signup-footer">
+            <p>Already have an account?
+                <a href="/user/login">Login</a>
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- <body>
+    <%if(failureMsg && failureMsg.length){%>
+        
+        <div class="alert alert-danger alert-dismissible fade show col-6 offset-3" role="alert">
+                <%=failureMsg%>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        
+    <%}%>
+    
+   
+    <form action="/user/signup" method="POST" class="needs-validation col-6 offset-3" novalidate>
+        <h2>Sign-up</h2>
+        <div>
+            <label for="email">Enter email: </label>
+            <input 
+                type="email" 
+                name="email"
+                class="form-control"
+                required
+                
+            >
+            <div class="invalid-feedback">Please enter correct email-id.</div>
+        </div>
+        <div>
+            <label for="username">Enter username</label>
+            <input type="text" name="username" required class="form-control">
+            <div class="invalid-feedback">Please enter username.</div>
+        </div>
+        <div>
+            <label for="password">Enter password</label>
+            <input type="password" name="password" required class="form-control">
+            <div class="invalid-feedback">Please enter username.</div>
+        </div>
+        
+        <button>Regsiter</button>
+    
+    </form>
+    
+</body> -->

@@ -1,0 +1,70 @@
+
+<% layout("layouts/commonForAll.ejs") %>
+
+<link rel="stylesheet" href="/css/registrations.css">
+
+<div class="participants-page">
+    <div class="participants-container">
+
+        <div class="participants-header">
+            <div>
+                <p class="page-label">EVENT MANAGEMENT</p>
+                <h2>Participants</h2>
+                <p class="event-name">
+                    Registrations for <strong><%= hostedEvent.title %></strong>
+                </p>
+            </div>
+
+            <a href="/events/<%= hostedEvent._id %>" class="back-btn">
+                Back to Event
+            </a>
+        </div>
+
+        <div class="participants-card">
+
+            <div class="table-heading">
+                <h4>Registered Participants</h4>
+                <span class="participant-count">
+                    <%= allParticipants.length %>
+                    <%= allParticipants.length === 1 ? "Participant" : "Participants" %>
+                </span>
+            </div>
+
+            <% if (allParticipants.length === 0) { %>
+
+                <div class="empty-state">
+                    <h5>No participants yet</h5>
+                    <p>Participants who register for your event will appear here.</p>
+                </div>
+
+            <% } else { %>
+
+                <div class="table-responsive">
+                    <table class="participants-table">
+                        <thead>
+                            <tr>
+                                <th>USERNAME</th>
+                                <th>EMAIL ADDRESS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <% allParticipants.forEach((participant) => { %>
+                                <tr>
+                                    <td class="username-cell">
+                                        <%= participant.participant.username %>
+                                    </td>
+                                    <td>
+                                        <%= participant.participant.email %>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+
+            <% } %>
+
+        </div>
+    </div>
+</div>

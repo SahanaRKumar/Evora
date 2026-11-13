@@ -1,0 +1,247 @@
+
+<% layout("layouts/commonForAll") %>
+
+<head>
+    <link rel="stylesheet" href="/css/showEvent.css">
+</head>
+
+<body>
+
+    <main class="main-container">
+
+        <!-- Hero Section -->
+
+        <section class="event-hero">
+
+            <% if (currUser && currUser._id.equals(event.owner._id)) { %>
+
+                <div class="edit-event-row">
+
+                    <span class="owner-label">MANAGE EVENT</span>
+
+                    <div class="owner-actions">
+
+                        <a href="/events/<%= event._id %>/registrations"
+                           class="participants-link">
+                            Participant List
+                        </a>
+
+                        <a href="/events/<%= event._id %>/edit"
+                           class="edit-btn">
+                            Edit Event
+                            <!-- <i class="fa-solid fa-arrow-right"></i> -->
+                        </a>
+
+                        <form action="/events/<%= event._id %>?_method=DELETE"
+                              method="POST">
+
+                            <button class="delete-btn">
+                                Delete Event
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            <% } %>
+
+
+            <div class="event-hero-content">
+
+                <!-- Left: Event Information -->
+
+                <div class="hero-content">
+
+                    <h1><%= event.title %></h1>
+
+                    <div class="event-info">
+
+                        <div class="info-item">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>
+                                <%= new Date(event.date).toLocaleDateString("en-IN", {
+                                    day: "numeric",
+                                    month: "short",
+                                    year: "numeric"
+                                }) %>
+                            </span>
+                        </div>
+
+                        <div class="info-item">
+
+                            <% if (event.mode === "Online") { %>
+                                <i class="fa-solid fa-wifi"></i>
+                            <% } else { %>
+                                <i class="fa-solid fa-location-dot"></i>
+                            <% } %>
+
+                            <span><%= event.mode %></span>
+
+                        </div>
+
+                        <div class="info-item">
+                            <i class="fa-solid fa-users"></i>
+                            <span>Team Size: <%= event.teamSize %></span>
+                        </div>
+
+                    </div>
+
+                    <form action="/events/<%= event._id %>/registrations"
+                          method="POST">
+
+                        <button type="submit" class="participate-btn">
+                            Participate
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Right: Event Banner -->
+
+                <div class="hero-image">
+
+                    <img
+                        src="<%= event.bannerImage %>"
+                        alt="<%= event.title %> Banner"
+                    >
+
+                </div>
+
+            </div>
+
+            <i><p>owned by: <%= event.owner.username %></p></i>
+
+        </section>
+
+
+        <!-- About and Event Details -->
+
+        <section class="details-section">
+
+            <!-- About Event -->
+
+            <div class="about-card">
+
+                <h2>
+                    <i class="fa-solid fa-sparkles"></i>
+                    About the Event
+                </h2>
+
+                <p>
+                    <%= event.description || "No description has been provided for this event." %>
+                </p>
+
+            </div>
+
+
+            <!-- Event Details -->
+
+            <div class="event-details-card">
+
+                <h2>
+                    <i class="fa-solid fa-circle-info"></i>
+                    Event Details
+                </h2>
+
+
+                <div class="detail-row">
+
+                    <div class="detail-icon">
+                        <i class="fa-regular fa-calendar"></i>
+                    </div>
+
+                    <div class="detail-content">
+
+                        <span>Date</span>
+
+                        <strong>
+                            <%= new Date(event.date).toLocaleDateString("en-IN", {
+                                day: "numeric",
+                                month: "long",
+                                year: "numeric"
+                            }) %>
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+
+                    <div class="detail-content">
+
+                        <span>Mode</span>
+                        <strong><%= event.mode %></strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <div class="detail-content">
+
+                        <span>Team Size</span>
+                        <strong><%= event.teamSize %> Members</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div class="detail-content">
+
+                        <span>
+                            <%= event.mode === "Offline" ? "Venue" : "Platform / Link" %>
+                        </span>
+
+                        <strong><%= event.location %></strong>
+
+                        <% if (event.mode === "Offline") { %>
+
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=<%= encodeURIComponent(event.location) %>"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="map-link"
+                            >
+                                View on Maps
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+
+                        <% } %>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
+

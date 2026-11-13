@@ -1,0 +1,132 @@
+<%layout("layouts/commonForAll")%>
+<head>
+    <title>Events | EVORA</title>
+    <link rel="stylesheet" href="./css/showAllEvents.css"> 
+</head>
+
+
+<body>
+    
+    <div class="events-page">
+
+        <!-- EVENTS SECTION -->
+        <main>
+
+            <!-- EVENTS GRID -->
+            <div class="events-grid">
+
+                <% allEvents.forEach(event => { %>
+                    
+
+                    <a href="/events/<%= event._id %>"
+                       class="event-card">
+
+                        <!-- EVENT IMAGE -->
+                        <div class="event-image">
+
+                            <% if (event.bannerImage) { %>
+
+                                <img src="<%= event.bannerImage %>"
+                                     alt="<%= event.title %>"
+                                     loading="lazy">
+
+                            <% } else { %>
+
+                                <div class="image-placeholder">
+                                    <span>EVORA</span>
+                                </div>
+
+                            <% } %>
+
+
+                            <!-- EVENT MODE -->
+                            <% if (event.mode) { %>
+
+                                <span class="event-mode">
+                                    <%= event.mode %>
+                                </span>
+
+                            <% } %>
+
+                        </div>
+
+
+                        <!-- EVENT DETAILS -->
+                        <div class="event-details">
+
+                            <h3 class="event-title">
+                                <%= event.title %>
+                            </h3>
+
+
+                            <div class="event-info">
+
+                                <p>
+                                    <span class="info-icon">▦</span>
+
+                                    <span>
+                                        <%= event.date
+                                            ? new Date(event.date).toLocaleDateString(
+                                                "en-IN",
+                                                {
+                                                    day: "numeric",
+                                                    month: "long",
+                                                    year: "numeric"
+                                                }
+                                            )
+                                            : "Date to be announced"
+                                        %>
+                                    </span>
+                                </p>
+
+
+                                <p>
+                                    <span class="info-icon">⌖</span>
+
+                                    <span>
+                                        <%= event.location %>
+                                    </span>
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                <% }) %>
+
+            </div>
+
+
+            <!-- EMPTY STATE -->
+            <% if (allEvents.length === 0) { %>
+
+                <div class="empty-events">
+
+                    <div class="empty-icon">✦</div>
+
+                    <h3>No events yet!</h3>
+
+                    <p>
+                        Be the first to create an event on EVORA.
+                    </p>
+
+                    <a href="/events/new" class="add-event-btn">
+                        + Create Event
+                    </a>
+
+                </div>
+
+            <% } %>
+
+        </main>
+
+
+        
+
+    </div>
+
+</body>
+</html>
+
