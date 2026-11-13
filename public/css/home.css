@@ -76,7 +76,7 @@
 
 .hero-logo {
     display: block;
-    width: min(300px, 72vw);
+    width: min(380px, 100%);
     height: auto;
     margin: 0 auto 18px;
     mix-blend-mode: multiply;
@@ -179,5 +179,25 @@
 
     .hero-button {
         width: min(100%, 250px);
+    }
+
+    .hero-content h1 {
+        font-size: clamp(2.1rem, 8vw, 2.5rem);
+    }
+}
+
+@media (max-width: 420px) {
+    .evora-navbar .navbar-event-links {
+        display: none;
+    }
+
+    .home-page {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .home-hero {
+        padding-right: 16px;
+        padding-left: 16px;
     }
 }
