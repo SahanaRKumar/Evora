@@ -6,7 +6,7 @@ box-sizing: border-box;
 }
 
 body {
-font-family: 'Bricolage Grotesque', sans-serif;
+font-family: 'Armata', sans-serif;
 background: #FAFAFF;
 color: #29144D;
 }
@@ -88,7 +88,7 @@ width: 100%;
 padding: 13px 15px;
 border: 1px solid #E5DDF2;
 border-radius: 9px;
-font-family: 'Bricolage Grotesque', sans-serif;
+font-family: 'Armata', sans-serif;
 font-size: 13px;
 color: #29144D;
 background: #FEFDFF;
@@ -163,7 +163,7 @@ color: white;
 border: none;
 padding: 13px 28px;
 border-radius: 9px;
-font-family: 'Bricolage Grotesque', sans-serif;
+font-family: 'Armata', sans-serif;
 font-size: 13px;
 font-weight: 600;
 cursor: pointer;

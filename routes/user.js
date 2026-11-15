@@ -15,7 +15,7 @@ router.get("/", isLoggedIn, wrapAsync(showUserDashboard));
 router
     .route("/signup")
     .get(rederSignUpForm)
-    .post(wrapAsync(signIn));
+    .post(saveRedirectUrl, wrapAsync(signIn));
 
 
 //login form

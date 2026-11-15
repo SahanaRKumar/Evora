@@ -71,7 +71,6 @@ app.use((req,res,next)=>{
     res.locals.successMsg=req.flash("success");
     res.locals.failureMsg=req.flash("error");
     res.locals.currUser=req.user;
-    // console.log(req.user);
     next();
 })
 

@@ -1,7 +1,6 @@
 const Event=require("../models/Event.js");
 const Registration=require("../models/Registrations.js");
 
-
 module.exports.index=async(req,res)=>{
     let allEvents=await Event.find();
     res.render("./events/showAllEvents.ejs",{
@@ -56,10 +55,14 @@ module.exports.updateEvent=async(req,res)=>{
 
 module.exports.deleteEvent=async(req,res)=>{
     let {id}=req.params;
+    
+    let deletedParticipants=await Registration.deleteMany({eventReg:id});
+
     let deletedEvent=await Event.findByIdAndDelete(id);
-    // console.log(deletedEvent);
-    req.flash("success","Event Deleted Successfully.")
-    res.redirect("/events");
+        console.log(deletedEvent);
+        req.flash("success","Event Deleted Successfully.")
+        return res.redirect("/events");  
+    
 }
 
 module.exports.participantRegistration=async(req,res)=>{
@@ -70,7 +73,7 @@ module.exports.participantRegistration=async(req,res)=>{
     })
     await newRegistration.save();
     req.flash("success","You have registered successfullly!");
-    res.redirect("/events");
+    res.redirect(`/events/${id}`);
 }
 
 module.exports.participantList=async(req,res)=>{

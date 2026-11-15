@@ -1,31 +1,38 @@
-const getLoginRedirectUrl=(req)=>{
-    if(req.method==="GET"){
-        return req.originalUrl;
-    }
+// const getLoginRedirectUrl=(req)=>{
+//     if(req.method==="GET"){
+//         return req.originalUrl;
+//     }
 
-    const referer=req.get("referer");
-    const host=req.get("host");
-    if(!referer || !host){
-        return "/events";
-    }
+//     const referer=req.get("referer");
+//     const host=req.get("host");
+//     if(!referer || !host){
+//         return "/events";
+//     }
 
-    try{
-        const refererUrl=new URL(referer,`${req.protocol}://${host}`);
-        if(refererUrl.host.toLowerCase()===host.toLowerCase()){
-            return `${refererUrl.pathname}${refererUrl.search}`;
-        }
-    }catch(error){
-        if(!(error instanceof TypeError)){
-            throw error;
-        }
-    }
+//     try{
+//         const refererUrl=new URL(referer,`${req.protocol}://${host}`);
+//         if(refererUrl.host.toLowerCase()===host.toLowerCase()){
+//             return `${refererUrl.pathname}${refererUrl.search}`;
+//         }
+//     }catch(error){
+//         if(!(error instanceof TypeError)){
+//             throw error;
+//         }
+//     }
 
-    return "/events";
+//     return "/events";
+// }
+
+const getRedirectUrl=(req)=>{
+    let {id}=req.params;
+    req.session.currEventId=id;
+    return req.originalUrl||`/events/${id}`||"/events";
 }
 
 module.exports.isLoggedIn=(req,res,next)=>{
     if(!req.isAuthenticated()){
-        req.session.redirectUrl=getLoginRedirectUrl(req);
+        // console.log(req.originalUrl);
+        req.session.redirectUrl=getRedirectUrl(req);     
         req.flash("error","Yor were not Logged In")
         res.redirect("/user/login");
         return;
@@ -36,6 +43,10 @@ module.exports.isLoggedIn=(req,res,next)=>{
 module.exports.saveRedirectUrl=(req,res,next)=>{
     if(req.session.redirectUrl){
         res.locals.redirectUrl=req.session.redirectUrl;
+    }
+    if(req.session.currEventId){
+        res.locals.currEventId=req.session.currEventId;
+        
     }
     next();
     

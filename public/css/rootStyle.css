@@ -18,10 +18,13 @@
     --border: #E9E0F5;
     --shadow: 0 5px 18px rgba(41, 20, 77, 0.07);
     --hover-shadow: 0 10px 25px rgba(112, 69, 185, 0.14);
+
+    --font-body: 'Armata', sans-serif;
+    --font-heading: 'Cormorant Garamond', serif;
 }
 
 body {
-    font-family: 'Bricolage Grotesque', sans-serif;
+    font-family: var(--font-body);
 }
 
 h1,
@@ -29,6 +32,39 @@ h2,
 h3,
 h4,
 h5,
+h6,
+.page-heading h1,
+.login-heading h2,
+.signup-heading h2,
+.participants-header h2,
+.dashboard-heading h1,
+.dashboard-events-heading h2,
+.events-header h1,
+.hero-content h1,
+.event-details-card h2,
+.profile-card h2 {
+    font-family: var(--font-heading);
+    font-size-adjust: 0.6;
+    letter-spacing: 0.02em;
+}
+
+h1 {
+    font-size: clamp(2.7rem, 5vw, 5rem);
+}
+
+h2 {
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+}
+
+h3 {
+    font-size: clamp(1.9rem, 3vw, 2.7rem);
+}
+
+h4 {
+    font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+}
+
+h5,
 h6 {
-    font-family: 'Fraunces', serif;
+    font-size: clamp(1.35rem, 2.2vw, 1.9rem);
 }
