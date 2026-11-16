@@ -2,6 +2,10 @@
 
 EVORA is an event discovery and hosting application. Visitors can browse events, while registered users can host events, manage their listings, and register to participate.
 
+## Live demo
+
+Visit the deployed app: [https://evora-xv26.onrender.com]
+
 ## Features
 
 - Browse event listings and view event details.
